@@ -1,0 +1,117 @@
+/* index.wxss */
+page {
+  height: 100%;
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.login-from {
+  margin-top: 20px;
+  flex: auto;
+  height: 100%;
+  padding: 0 40rpx;
+}
+
+.inputView {
+  display: flex;
+  align-items: center;
+  height: 95rpx;
+  border-radius: 20px;
+  border: 1px solid #999999;
+}
+
+.keyImage {
+  margin-left: 22px;
+  width: 35rpx;
+  height: 35rpx;
+}
+
+.loginLab {
+  margin-left: 10px;
+  color: #545454;
+  font-size: 30rpx;
+  font-weight: bolder;
+  white-space: nowrap;
+}
+
+.inputText {
+  flex: 1;
+  text-align: right;
+  margin-right: 22px;
+  color: #7f7f7f;
+  font-size: 14px;
+}
+
+.pickerText {
+  width: 100%;
+  height: 95rpx;
+  line-height: 95rpx;
+  text-align: right;
+  color: #7f7f7f;
+  font-size: 14px;
+}
+
+.line {
+  margin-top: 8px;
+  height: 1rpx; /* 如果不需要实线可以去掉 */
+}
+
+/* 验证码布局修正 */
+.captcha-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 15rpx;
+}
+
+.captcha-input-box {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.captcha-img-wrap {
+  width: 200rpx;
+  height: 85rpx;
+  margin-left: 20rpx;
+  border-radius: 10rpx;
+  overflow: hidden;
+  border: 1rpx solid #eeeeee;
+}
+
+.captcha-img-wrap image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 底部提示 */
+.bottom {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 28rpx;
+  margin-top: 40rpx;
+  color: #0026ff;
+}
+
+.bottom text {
+  border-bottom: 1rpx solid #0026ff;
+}
+
+/* 按钮 */
+.loginBtnView {
+  width: 100%;
+  height: auto;
+  margin-top: 60rpx;
+}
+
+.loginBtn {
+  width: 100% !important;
+  border-radius: 10px;
+}

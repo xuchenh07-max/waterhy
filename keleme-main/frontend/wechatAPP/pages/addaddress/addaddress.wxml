@@ -1,0 +1,35 @@
+<view style="padding: 30rpx; background: #fff;">
+  <view style="font-size: 32rpx; font-weight: bold; color: #333; margin-bottom: 30rpx;">📦 完善寝室配送信息</view>
+  
+  <van-cell-group border="{{ false }}">
+    <van-field 
+      label="学生姓名" 
+      value="{{ username }}" 
+      placeholder="请输入收货人姓名" 
+      bind:change="nameChange" 
+    />
+    <van-field 
+      label="联系电话" 
+      value="{{ phone }}" 
+      maxlength="11" 
+      placeholder="请输入配送联系电话" 
+      bind:change="phoneChange" 
+    />
+    <van-field 
+      label="校区楼栋" 
+      value="{{ address }}" 
+      placeholder="例如：南校区8号楼" 
+      bind:change="addressChange" 
+    />
+    <van-field 
+      label="寝室号" 
+      value="{{ detailAddress }}" 
+      placeholder="例如：502室" 
+      bind:change="detailChange" 
+    />
+  </van-cell-group>
+
+  <view style="margin-top: 60rpx;">
+    <van-button block round type="info" bind:tap="submitForm">确认并保存</van-button>
+  </view>
+</view>
