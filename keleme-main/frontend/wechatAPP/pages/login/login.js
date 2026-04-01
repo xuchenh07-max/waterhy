@@ -1,168 +1,166 @@
-//index.js
 const app = getApp()
-import {
-  post,
-  get // 假设你的 req.js 里有封装 get 方法
-} from '../../utils/req';
+import { post } from '../../utils/req';
 
+// 确保这里的端口和你的 IDEA 后端配置一致
 const baseUrl = "http://localhost:8080/api"
 
 Page({
   data: {
-    // 学校选择相关
+    // 默认选中学生角色，值与数据库 role 字段对应
+    currentRole: 'ROLE_CONSUMER', 
     schoolList: [],
-    index: null, // picker选中的索引
-
-    phone: '18888888887',
-    password: '123456',
+    index: null,
+    account: '',    
+    password: '',
     verCode: "",
-    cover: "/images/huge.jpg",
-    key: "",
-    url: baseUrl + "/captcha?key=",
-    captcha: "",
+    key: "",       
+    captcha: "",   
   },
 
   onLoad: function () {
     this.getCaptcha();
-    this.getSchoolList(); // 页面加载时获取学校列表
+    this.getSchoolList();
   },
 
-  // 获取学校列表数据
+  // 切换角色 Tab
+  switchRole(e) {
+    const role = e.currentTarget.dataset.role;
+    if (this.data.currentRole === role) return;
+    this.setData({
+      currentRole: role,
+      password: '',
+      verCode: '',
+      account: '',
+      index: null 
+    });
+    this.getCaptcha(); 
+  },
+
+  // 生成验证码
+  getCaptcha() {
+    const key = Math.random().toString();
+    this.setData({
+      key: key,
+      captcha: baseUrl + "/captcha?key=" + key 
+    })
+  },
+
+  changeCaptcha() { this.getCaptcha(); },
+
+  // 加载学校列表
   getSchoolList() {
-    var that = this;
-    // 这里使用 wx.request 或你封装的 get
     wx.request({
-      url: 'http://localhost:8080/api/school', 
+      url: baseUrl + '/school',
       method: 'GET',
       success: (res) => {
-        // 对应你后端 R.success 返回的结构：res.data.data
-        if (res.data.code == 0 || res.data.code == 200) {
-          that.setData({
-            schoolList: res.data.data
-          })
+        if (res.data.code == 200 || res.data.code == 0) {
+          this.setData({ schoolList: res.data.data })
         }
       }
     })
   },
 
-  // 选择学校时触发
+  // 选择学校
   bindSchoolChange: function (e) {
-    this.setData({
-      index: e.detail.value
-    })
+    this.setData({ index: e.detail.value })
   },
 
-  // 设置图片验证码
-  getCaptcha() {
-    var key = Math.random()
-    this.setData({
-      key,
-      captcha: this.data.url + key
-    })
+  // 账号输入（学号/手机号）
+  accountInput: function (e) {
+    this.setData({ account: e.detail.value.trim() })
   },
 
-  // 获取输入手机号 
-  usernameInput: function (e) {
-    var phone = e.detail.value.trim()
-    this.setData({
-      phone
-    })
-  },
-
-  // 获取输入密码 
   passwordInput: function (e) {
-    var password = e.detail.value.trim()
-    this.setData({
-      password
-    })
+    this.setData({ password: e.detail.value.trim() })
   },
 
-  // 输入验证码
   codeInput(e) {
-    var verCode = e.detail.value.trim()
-    this.setData({
-      verCode
-    })
+    this.setData({ verCode: e.detail.value.trim() })
   },
 
-  // 点击图片更新验证码
-  changeCaptcha() {
-    var key = Math.random()
-    this.setData({
-      key,
-      captcha: this.data.url + key
-    })
-  },
-
-  // 登录处理
+  // 登录逻辑
   login: function () {
-    var that = this;
+    const { currentRole, index, account, password, verCode, schoolList, key } = this.data;
 
-    // 校验学校是否选择
-    if (this.data.index === null) {
-      wx.showToast({
-        title: '请选择学校',
-        icon: 'none'
-      })
-      return;
+    // 1. 公共校验：验证码
+    if (!verCode) {
+      return wx.showToast({ title: '请输入验证码', icon: 'none' });
     }
 
-    if (this.data.phone == "" || this.data.password == "") {
-      wx.showToast({
-        title: '账号或密码不能为空',
-        icon: 'none',
-        duration: 2000
-      })
+    // 2. 分角色精准校验与提示
+    if (currentRole === 'ROLE_CONSUMER') {
+      if (index === null) {
+        return wx.showToast({ title: '请选择学校', icon: 'none' });
+      }
+      if (!account || !password) {
+        return wx.showToast({ title: '学号或密码不能为空', icon: 'none' });
+      }
     } else {
-      // 获取当前选中的学校ID
-      const selectedSchoolId = this.data.schoolList[this.data.index].id;
-
-      // 发起 POST 请求
-      post("/user/login?key=" + this.data.key, { // 建议路径与Controller一致改为/employee
-        phone: that.data.phone,
-        password: that.data.password,
-        verCode: that.data.verCode,
-        station_id: selectedSchoolId // 将学校ID传回后端
-      }).then((res) => {
-        if (res.code == 200 || res.code == 0) {
-          wx.showToast({
-            title: '登录成功！',
-            duration: 2000,
-            complete: function () {
-              wx.setStorageSync('userinfo', res.data);
-              wx.reLaunch({
-                url: '/pages/my/my',
-              });
-            }
-          });
-        } else {
-          wx.showToast({
-            title: res.msg || '登录失败，请重新尝试',
-            icon: "none"
-          })
-          this.getCaptcha()
-        }
-      }).catch((err) => {
-        wx.showToast({
-          title: '服务器错误！请联系管理员',
-          icon: "error"
-        })
-        this.getCaptcha()
-      })
+      // ROLE_BOSS 校验
+      if (!account || !password) {
+        return wx.showToast({ title: '手机号或密码不能为空', icon: 'none' });
+      }
     }
+
+    // 3. 准备请求参数
+    let loginParams = {
+      password: password,
+      verCode: verCode,
+      role: currentRole // 将角色传给后端
+    };
+
+    if (currentRole === 'ROLE_CONSUMER') {
+      loginParams.student_id = account;
+      loginParams.school_id = schoolList[index].id;
+    } else {
+      loginParams.phone = account;
+      // 负责人登录不带 school_id
+    }
+
+// 4. 发起请求
+post("/user/login?key=" + key, loginParams).then((res) => {
+  wx.hideLoading();
+  if (res.code == 200 || res.code == 0) {
+    wx.showToast({ title: '登录成功', icon: 'success' });
+    
+    // 存储用户信息
+    wx.setStorageSync('userinfo', res.data);
+    const user = res.data;
+
+    // --- 核心跳转逻辑开始 ---
+    if (currentRole === 'ROLE_CONSUMER') {
+      if (res.data.password === '123456'){
+        wx.showModal({
+          title: '温馨提示',
+          content: '检测到您是首次登录，请先修改初始密码并完善配送信息',
+          showCancel: false,
+          success: function (res) {           
+             wx.reLaunch({
+              url: '/pages/resetpassword/resetpassword' // 跳转到“初始设置”页面
+            });
+          }
+        });
+      } else {
+        wx.reLaunch({ url: '/pages/my/my' }); // 正常登录去个人中心
+      }
+    } else {
+      // ROLE_BOSS 直接进入管理后台，不强制判断首次登录
+      wx.reLaunch({ url: '/pages/boss/index' });
+    }
+    // --- 核心跳转逻辑结束 ---
+
+  } else {
+    wx.showToast({ title: res.msg || '登录失败', icon: "none" });
+    this.changeCaptcha(); 
+  }
+}).catch(() => {
+  wx.hideLoading();
+  wx.showToast({ title: '服务器连接失败', icon: "error" });
+})
   },
 
-  // 去注册
-  goRegister() {
-    wx.navigateTo({
-      url: '/pages/register/register',
-    })
-  },
-
-  // 忘记密码
   forget() {
-    wx.navigateTo({
-      url: '/pages/forget/forget',
-    })
-  },
+    const msg = this.data.currentRole === 'ROLE_CONSUMER' ? '请联系所属学校管理员重置' : '请联系系统管理员重置';
+    wx.showModal({ title: '提示', content: msg, showCancel: false });
+  }
 })

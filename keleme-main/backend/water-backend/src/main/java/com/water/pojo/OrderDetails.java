@@ -46,7 +46,7 @@ public class OrderDetails {
     private Double newPrice;
 
     @Transient
-    private String orderUserName;
+    private String orderStudent_Id;
 
     @Transient
     private String addressName;

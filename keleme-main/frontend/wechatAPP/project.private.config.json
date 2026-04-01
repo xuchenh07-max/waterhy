@@ -23,11 +23,25 @@
     "miniprogram": {
       "list": [
         {
-          "name": "pages/addaddress/addaddress",
-          "pathName": "pages/addaddress/addaddress",
+          "name": "pages/resetpassword/resetpassword",
+          "pathName": "pages/resetpassword/resetpassword",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "pages/my/my",
+          "pathName": "pages/my/my",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/addaddress/addaddress",
+          "pathName": "pages/addaddress/addaddress",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "pages/index/index",

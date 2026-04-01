@@ -12,14 +12,11 @@
         <el-table-column fixed prop="sname" width="150" label="水站名称"></el-table-column>
         <el-table-column width="150" prop="address" label="水站地址"></el-table-column>
         <el-table-column width="150" prop="manager" label="负责人"></el-table-column>
-        <el-table-column width="150" prop="telephone" label="负责人电话"></el-table-column>
+        <el-table-column width="150" prop="telephone" label="负责人电话(账号)"></el-table-column>
         <el-table-column width="150" prop="weidu" label="纬度"></el-table-column>
         <el-table-column width="150" prop="jingdu" label="经度"></el-table-column>
-        <el-table-column width="150" prop="distribution" label="配送距离"></el-table-column>
-
         <el-table-column width="150" fixed="right" label="操作">
           <template slot-scope="scope">
-            <!-- scope.row获取当前这一行的数据 -->
             <el-button type="primary" @click="edit(scope.row)">编辑</el-button>
             <el-popconfirm title="确定删除吗？" @confirm="del(scope.row.sid)">
               <el-button slot="reference" type="danger" style="margin-left: 5px;">删除</el-button>
@@ -29,7 +26,6 @@
       </el-table>
     </div>
 
-    <!-- 分页功能 -->
     <div style="margin-top: 15px;">
       <el-pagination @size-change="handleSizeChange" @current-change="handleCurrentChange" :current-page="params.pageNum"
         :page-sizes="[5, 10, 15, 20]" :page-size="params.pageSize" layout="total, sizes, prev, pager, next, jumper"
@@ -37,38 +33,35 @@
       </el-pagination>
     </div>
 
-    <!-- 弹出框 -->
-    <el-dialog title="新建水站信息" :visible.sync="dialogFormVisible" width="40%">
+    <el-dialog title="水站信息管理" :visible.sync="dialogFormVisible" width="40%">
       <el-form :model="form" :rules="stationRules" ref="stationForm">
         <el-form-item label="水站名称" prop="sname" label-width="20%">
           <el-input v-model="form.sname" autocomplete="off" style="width: 60%"></el-input>
         </el-form-item>
-        <el-form-item label="配送距离(m)" prop="distribution" label-width="20%">
-          <el-input v-model="form.distribution" autocomplete="off" style="width: 60%"></el-input>
-        </el-form-item>
+        
         <el-form-item label="负责人" prop="manager" label-width="20%">
           <el-input v-model="form.manager" autocomplete="off" style="width: 60%"></el-input>
         </el-form-item>
-        <el-form-item label="电话" prop="telephone" label-width="20%">
-          <el-input v-model="form.telephone" autocomplete="off" style="width: 60%"></el-input>
+
+        <el-form-item label="手机号" prop="telephone" label-width="20%">
+          <el-input v-model="form.telephone" placeholder="即对外电话且为登录账号" autocomplete="off" style="width: 60%"></el-input>
         </el-form-item>
-        <!-- 引入地图页面 -->
-        <div style="height: 320px;margin-left: 60px; overflow: hidden;">
-          <MapSearchView @send-data="handleData"></MapSearchView>
-        </div>
-        <!-- <el-input type="textarea" :rows="2" placeholder="获取经纬度的内容" v-model="textarea">
-        </el-input>
-        <el-form-item label="纬度" label-width="25%">
-          <el-input v-model="form.weidu" autocomplete="off" style="width: 90%"></el-input>
+
+        <hr style="margin-bottom: 20px; border: 0.5px solid #eee">
+
+        <el-form-item label="登录密码" prop="bossPassword" label-width="20%">
+          <el-input v-model="form.bossPassword" placeholder="默认密码 123456" show-password autocomplete="off" style="width: 60%"></el-input>
         </el-form-item>
-        <el-form-item label="经度" label-width="25%">
-          <el-input v-model="form.jingdu" autocomplete="off" style="width: 90%"></el-input>
+
+        <el-form-item label="老板性别" prop="bossGender" label-width="20%">
+          <el-radio-group v-model="form.bossGender">
+            <el-radio label="男">男</el-radio>
+            <el-radio label="女">女</el-radio>
+          </el-radio-group>
         </el-form-item>
-        <el-form-item label="详细地址" label-width="25%">
-          <el-input v-model="form.detailaddress" autocomplete="off" style="width: 90%"></el-input>
-        </el-form-item> -->
+
         <el-form-item label="水站地址" prop="address" label-width="20%">
-          <el-input v-model="form.address" type="textarea" autocomplete="off" style="width: 90%" maxlength="30"
+          <el-input v-model="form.address" type="textarea" autocomplete="off" style="width: 90%" maxlength="100"
             show-word-limit>
           </el-input>
         </el-form-item>
@@ -82,89 +75,64 @@
 
   </div>
 </template>
+
 <script>
 import request from '@/utils/request';
-import MapSearchView from '@/views/MapSearchView.vue'
+
 export default {
   data() {
     return {
       params: {
-        // 按条件查询的参数name和phone
         name: '',
         phone: '',
-        // 当前页码
         pageNum: 1,
-        // 当前每页显示多少条数据
         pageSize: 5
       },
       tableData: [],
-      //总条数
       total: 0,
       dialogFormVisible: false,
-      //保存每个实体对象
-      form: {},
-      //保存分类对象的实体类,多条用List接收
-      typeObjs: [],
-      textarea: '',
-      //水站表单校验规则
+      // 核心修改：在此处预定义所有字段，确保 Vue 的响应式系统能监听到
+      form: {
+        sname: '',
+        manager: '',
+        telephone: '',
+        bossPassword: '123456',
+        bossGender: '男',
+        address: '',
+        sid: null
+      },
       stationRules: {
         sname: [
           { required: true, message: '请输入水站名称', trigger: 'blur' }
         ],
         telephone: [
-          { required: true, message: '请输入负责人联系方式', trigger: 'blur' },
+          { required: true, message: '请输入手机号', trigger: 'blur' },
           { validator: this.validatePhoneNumber, trigger: 'blur' },
         ],
         address: [
           { required: true, message: '请输入详细地址', trigger: 'blur' }
         ],
-        distribution: [
-          { required: true, message: '请输入水站配送范围', trigger: 'blur' },
-          { validator: this.validatePositiveInteger, trigger: 'blur' },
-        ],
         manager: [
           { required: true, message: '请输入负责人姓名', trigger: 'blur' }
         ],
+        bossPassword: [
+          { required: true, message: '请输入登录密码', trigger: 'blur' }
+        ],
+        bossGender: [
+          { required: true, message: '请选择性别', trigger: 'change' }
+        ]
       }
     }
-
   },
-  components: {
-    MapSearchView
-  },
-  //页面加载时要做一些事情
   created() {
     this.findBySearch();
-    // this.findTypes();
   },
-  //定义一些页面上控件发出事件调用的方法
   methods: {
-    handleData(data) {
-      if (data.info) {
-        this.params.receivedData = data;
-        console.log('子组件传递的纬度和经度及详细地址信息为：', data.lat, data.lng, data.info); // 获取地图经纬度和详细地址信息
-        this.textarea = `纬度和经度及详细地址信息为: lat: ${data.lat}, lng: ${data.lng}, info: ${data.info}`;
-
-        this.form.weidu = data.lat;
-        this.form.jingdu = data.lng;
-        this.form.detailaddress = data.info;
-        //将地址信息赋值给address
-        this.form.address = data.info;
-      }
-    },
-    //查询全部/分页查询
     findBySearch() {
-      var params = {
-        name: this.params.name,
-        phone: this.params.phone,
-        pageNum: this.params.pageNum,
-        pageSize: this.params.pageSize,
-      }
       request.get("/station/search", {
-        params: params
+        params: this.params
       }).then(res => {
         if (res.code === '200') {
-          console.log(res);
           this.tableData = res.data.list;
           this.total = res.data.total;
         } else {
@@ -172,69 +140,50 @@ export default {
         }
       })
     },
-    // 点击新增和修改时将对话框显示出来
     add() {
+      // 核心修改：使用 Object.assign 或直接赋值重置，确保响应式
+      this.form = {
+        sname: '',
+        manager: '',
+        telephone: '',
+        bossPassword: '123456',
+        bossGender: '男',
+        address: '',
+        sid: null
+      };
       this.dialogFormVisible = true;
-      this.$refs.stationForm.resetFields(); // 清空表单校验状态和输入值
-      this.form = {};
+      this.$nextTick(() => {
+        if(this.$refs.stationForm) {
+          this.$refs.stationForm.resetFields();
+        }
+      });
     },
-    //表单校验只能输入正整数
-    validatePositiveInteger(rule, value, callback) {
-      const reg = /^[1-9]\d*$/;
-      if (!reg.test(value)) {
-        callback(new Error('请输入正整数'));
-      } else {
-        callback();
-      }
-    },
-    //表单正则校验手机号规则
     validatePhoneNumber(rule, value, callback) {
-      const reg = /^1[345789]\d{9}$/;
+      const reg = /^1[3456789]\d{9}$/;
       if (!reg.test(value)) {
         callback(new Error('请输入正确的手机号'));
       } else {
         callback();
       }
     },
-    handleCancel() {
-      // 关闭对话框前重置表单校验状态
-      this.$refs.stationForm.clearValidate();
-      // 关闭对话框
-      this.dialogFormVisible = false;
-    },
-    handleClose() {
-      // 关闭对话框前重置表单校验状态
-      this.$refs.stationForm.clearValidate();
-      // 关闭对话框
-      this.dialogFormVisible = false;
-    },
-    // 重置表单为原始正确的内容
-    resetForm() {
-      // 将当前表单对象的值重置为原始正确的内容
-      this.form = Object.assign({}, this.originalForm);
-    },
-    // 提交表单获取这一行的数据,并打开表单，数据的回显
     edit(obj) {
-      // 备份原始正确的表单数据
-      this.originalForm = Object.assign({}, obj);
-      // 将表单数据赋值为编辑对象的数据
+      // 核心修改：使用 Object.assign 确保旧属性被正确替换并保持响应式
       this.form = Object.assign({}, obj);
-      // 清除不正确的校验状态
-      this.$nextTick(() => {
-        this.$refs.stationForm.clearValidate();
-      });
       this.dialogFormVisible = true;
+      this.$nextTick(() => {
+        if(this.$refs.stationForm) {
+          this.$refs.stationForm.clearValidate();
+        }
+      });
     },
-    // 将搜索框中的数据清除，然后重新查询
     reset() {
       this.params = {
         pageNum: 1,
         pageSize: 5,
-        gname: '',
+        name: '',
       }
       this.findBySearch();
     },
-    // 分页功能
     handleSizeChange(pageSize) {
       this.params.pageSize = pageSize;
       this.findBySearch();
@@ -243,14 +192,12 @@ export default {
       this.params.pageNum = pageNum;
       this.findBySearch();
     },
-    // 将数据往后台传
     submit(stationForm) {
       this.$refs[stationForm].validate((valid) => {
         if (valid) {
           request.post('/station', this.form).then(res => {
             if (res.code === '200') {
               this.$message.success("操作成功");
-              // 操作成功后关闭对话框
               this.dialogFormVisible = false;
               this.findBySearch();
             } else {
@@ -262,7 +209,6 @@ export default {
         }
       })
     },
-    // 根据id删除某条数据
     del(id) {
       request.delete("/station/" + id).then(res => {
         if (res.code === '200') {
@@ -272,11 +218,7 @@ export default {
           this.$message.error(res.msg);
         }
       })
-    },
-    successUpload(res) {
-      this.form.cover = res.data;
-    },
-
+    }
   }
 }
 </script>

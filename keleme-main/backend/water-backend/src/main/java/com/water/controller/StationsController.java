@@ -59,9 +59,10 @@ public class StationsController {
      */
     @PostMapping
     public R save(@RequestBody Stations stations){
-        //判断用户id是否为空，为空则新增，否则为修改
+        //判断用户 id 是否为空，为空则新增，否则为修改
         if (stations.getSid() == null){
-            stationsService.add(stations);
+            // 最小修改：新增水站，逻辑内含创建老板账号
+            stationsService.addWithBoss(stations);
         }else{
             stationsService.update(stations);
         }
@@ -69,7 +70,7 @@ public class StationsController {
     }
 
     /**
-     * 根据id删除水站
+     * 根据 id 删除水站
      * @param sid
      * @return
      */
@@ -87,7 +88,7 @@ public class StationsController {
         String jingdu = params.getJingdu();
         String weidu = params.getWeidu();
 
-        // 先将字符串形式的经纬度转换为double类型
+        // 先将字符串形式的经纬度转换为 double 类型
         double inputWeidu = Double.parseDouble(weidu);
         double inputJingdu = Double.parseDouble(jingdu);
 
@@ -104,7 +105,7 @@ public class StationsController {
         Calculating calculating = new Calculating();
 
         for (Stations station : list) {
-            // 将字符串形式的经纬度转换为double类型
+            // 将字符串形式的经纬度转换为 double 类型
             double stationWeidu = Double.parseDouble(station.getWeidu());
             double stationJingdu = Double.parseDouble(station.getJingdu());
 
@@ -124,6 +125,5 @@ public class StationsController {
         // 返回距离最近的站点名称
         return R.success(objectList);
     }
-
 
 }

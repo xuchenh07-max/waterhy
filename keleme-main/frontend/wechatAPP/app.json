@@ -17,12 +17,12 @@
     "pages/cart/cart",
     "pages/feedback/feedback",
     "pages/login/login",
-    "pages/register/register",
     "pages/forget/forget",
     "pages/setting/setting",
     "pages/gooddetail/gooddetail",
     "pages/lottery/lottery",
-    "pages/public/public"
+    "pages/public/public",
+    "pages/resetpassword/resetpassword"
   ],
   "window": {
     "backgroundTextStyle": "light",

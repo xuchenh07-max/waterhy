@@ -27,21 +27,43 @@ public interface UserMapper extends Mapper<User> {
     List<User> findBySearch(@Param("params") Params params);
 
     /**
-     * 根据名字模糊查询
-     * @param username
+     * 根据学号模糊查询
+     * @param student_id
      * @return
      */
-    @Select("select * from user where username = #{username} limit 1;")
-    User findByName(@Param("username") String username);
+    @Select("select * from user where student_id = #{student_id} limit 1;")
+    User findByName(@Param("student_id") String student_id);
 
     /**
-     * 根据手机号、密码、学校ID精准查询登录用户
-     * @param phone
+     * 根据学号、密码、学校 ID 精准查询登录用户
+     * @param studentId
      * @param password
-     * @param stationId
+     * @param schoolId
      * @return
      */
-    //@Select("select * from user where phone = #{phone} and password = #{password} and station_id = #{stationId} limit 1;")
-    User findByPhoneAndPassAndStation(@Param("phone") String phone, @Param("password") String password, @Param("stationId") Integer stationId);
+    User findByStudentIdAndPassAndSchoolId(@Param("studentId") String studentId, @Param("password") String password, @Param("schoolId") Integer schoolId);
+
+    /**
+     * 根据手机号、密码、学校 ID 精准查询登录用户（管理员登录）
+     * @param phone
+     * @param password
+     * @param schoolId
+     * @return
+     */
+    User findByPhoneAndPassAndStation(@Param("phone") String phone, @Param("password") String password, @Param("schoolId") Integer schoolId);
+
+    // ... existing code ...
+
+    /**
+     * 根据手机号查询用户
+     * @param phone
+     * @return
+     */
+    @Select("select * from user where phone = #{phone} limit 1;")
+    User findByPhone(@Param("phone") String phone);
+
+    @Select("select * from user where userid = #{userid} limit 1;")
+    User findByStudentId(@Param("userid") Long userid);
 
 }
+

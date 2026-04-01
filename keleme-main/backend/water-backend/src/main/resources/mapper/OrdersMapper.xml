@@ -5,16 +5,16 @@
 <!--    根据订单id查询订单详情，并显示用户名和其地址-->
     <select id="findBySearch" resultType="com.water.pojo.Orders">
         SELECT orders.*,
-               user.username as userName,
+               user.student_id as student_Id,
                address.detailaddress as addressName,
-                address.username as orderUName,
+                address.student_id as orderUName,
                `user`.phone as Phone
         from orders,user,address
         <where>
             orders.order_userid = user.userid
             and orders.address_id = address.addressid
             <if test="params != null and params.name != null and params.name != ''">
-                and user.username like concat('%',#{params.name},'%')
+                and user.student_id like concat('%',#{params.name},'%')
             </if>
         </where>
     </select>

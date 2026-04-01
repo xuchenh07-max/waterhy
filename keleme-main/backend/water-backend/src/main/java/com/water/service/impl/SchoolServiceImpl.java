@@ -1,7 +1,10 @@
 package com.water.service.impl;
 
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.water.exception.CustomException;
 import com.water.mapper.SchoolMapper;
+import com.water.pojo.Params;
 import com.water.pojo.School;
 import com.water.service.SchoolService;
 import org.springframework.stereotype.Service;
@@ -12,7 +15,6 @@ import java.util.List;
 /**
  * @Author Alin
  * @date 2026/02/27
- * @Description:
  */
 @Service
 public class SchoolServiceImpl implements SchoolService {
@@ -21,23 +23,28 @@ public class SchoolServiceImpl implements SchoolService {
     private SchoolMapper schoolMapper;
 
     @Override
+    public PageInfo<School> findBySearch(Params params) {
+        // 1. 开启分页 (严格对应你 StationsServiceImpl 的逻辑)
+        PageHelper.startPage(params.getPageNum(), params.getPageSize());
+
+        // 2. 调用 mapper 查询 (对应的 xml 你已经写好了)
+        List<School> list = schoolMapper.findBySearch(params);
+
+        // 3. 返回封装好的 PageInfo
+        return new PageInfo<>(list);
+    }
+
+    @Override
     public List<School> findAll() {
-        // 通用Mapper方法：查询所有
         return schoolMapper.selectAll();
     }
 
     @Override
     public void add(School school) {
-        // 1. 非空校验
         if (school.getName() == null || "".equals(school.getName())) {
             throw new CustomException("学校名称不能为空");
         }
-        // 2. 重复性判断
-        School existSchool = schoolMapper.findByName(school.getName());
-        if (existSchool != null) {
-            throw new CustomException("该学校已存在，请勿重复添加");
-        }
-        // 保存非空属性
+        // 注意：这里建议也校验一下 code 不能为空
         schoolMapper.insertSelective(school);
     }
 

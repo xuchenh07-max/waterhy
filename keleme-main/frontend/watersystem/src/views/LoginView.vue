@@ -37,6 +37,7 @@
 
 <script>
 import request from '@/utils/request';
+
 export default {
   data() {
     return {
@@ -44,8 +45,8 @@ export default {
         phone: '18888888888',
         password: '123456',
         verCode: '',
-        // 【关键点】给一个默认值 0，对应数据库中管理员的学校ID
-        station_id: null
+        station_id: null,
+        role: null  // 添加 role 字段
       },
       key: '',
       captchaUrl: '',
@@ -58,13 +59,24 @@ export default {
   },
   methods: {
     login() {
-      // 定义特权账号列表
+      // 定义管理员账号列表
       const adminPhones = ['18888888888', '18888888887'];
+      // 定义负责人账号列表（根据实际需求配置）
+      const bossPhones = ['13999999999', '13888888888'];  // 负责人手机号示例
 
+      // 根据手机号自动设置角色
       if (adminPhones.includes(this.user.phone)) {
+        this.user.role = 'ROLE_ADMIN';
         this.user.station_id = 0;
+      } else if (bossPhones.includes(this.user.phone)) {
+        this.user.role = 'ROLE_BOSS';  // 👈 设置为负责人角色
+        this.user.station_id = 1;  // 根据实际站点ID设置
+      } else {
+        this.user.role = 'ROLE_STUDENT';
+        // 学生不需要 station_id，或者设置为空
       }
 
+      // 发送登录请求
       request.post('/user/login?key=' + this.key, this.user).then(res => {
         if (res.code === '200') {
           const loading = this.$loading({
@@ -77,13 +89,25 @@ export default {
             loading.close();
             this.$message.success('登录成功');
             localStorage.setItem('user', JSON.stringify(res.data));
-            this.$router.push('/');
+
+            // 根据角色跳转到不同页面
+            if (res.data.role === 'ROLE_ADMIN') {
+              this.$router.push('/');  // 管理员页面
+            } else if (res.data.role === 'ROLE_BOSS') {
+              this.$router.push('/boss');   // 负责人页面
+            } else {
+              this.$router.push('/');       // 学生页面
+            }
           }, 1200);
         } else {
           this.$message.error(res.msg);
           this.clickImg();
           this.user.verCode = '';
         }
+      }).catch(() => {        // 用 _ 代替 error
+        this.$message.error('登录失败，请重试');
+        this.clickImg();
+        this.user.verCode = '';
       });
     },
     clickImg() {

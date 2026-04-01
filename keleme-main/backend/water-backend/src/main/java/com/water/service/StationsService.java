@@ -40,8 +40,14 @@ public interface StationsService {
     void update(Stations stations);
 
     /**
-     * 根据水站id删除水站
+     * 根据水站 id 删除水站
      * @param sid
      */
     void delete(Integer sid);
+
+    /**
+     * 新增水站并同时创建老板账号
+     * @param stations 包含 bossPhone 和 bossPassword 字段
+     */
+    void addWithBoss(Stations stations);
 }

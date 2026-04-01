@@ -46,10 +46,10 @@ public class LogAspect {
         String time = DateUtil.now();
 
         //TODO:操作人
-        String username = "";
+        String student_id = "";
         User user = JwtTokenUtils.getCurrentUser();
         if (ObjectUtil.isNotNull(user)){
-            username = user.getUsername();
+            student_id = user.getStudent_id();
         }
 
         //TODO:操作人IP（也就是之前jwt获取当前登录用户的信息）
@@ -65,12 +65,12 @@ public class LogAspect {
         Object data = r.getData();
         if (data instanceof User){
             User user1 = (User) data;
-            username = user1.getUsername();
+            student_id = user1.getStudent_id();
         }
 
         //TODO:完成后往日志表里写一条记录
         // 在插入日志之前，为 id 字段设置一个唯一的值
-        Log log = new Log(null,name,time,username,ip);
+        Log log = new Log(null,name,time,student_id,ip);
         logService.add(log);
 
         return r;

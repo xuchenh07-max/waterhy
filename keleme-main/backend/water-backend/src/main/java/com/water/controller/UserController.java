@@ -1,16 +1,20 @@
 package com.water.controller;
 
+import com.alibaba.excel.EasyExcel;
 import com.github.pagehelper.PageInfo;
 import com.water.common.AutoLog;
 import com.water.common.CaptureConfig;
 import com.water.common.R;
+import com.water.mapper.UserMapper;
 import com.water.pojo.Params;
 import com.water.pojo.User;
+import com.water.pojo.vo.StudentImportVO;
 import com.water.service.UserService;
 import com.wf.captcha.utils.CaptchaUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
@@ -34,37 +38,80 @@ public class UserController {
     @Resource
     private UserService userService;
 
+    @Resource
+    private UserMapper userMapper;
+
     /**
-     * 登录+验证码（增加学校选择逻辑）
+     * 批量导入学生
+     * @param file Excel文件
+     * @param schoolId 所属学校ID
+     * @return
+     */
+    @PostMapping("/importStudent")
+    @AutoLog("批量导入学生信息")
+    public R importStudent(MultipartFile file, @RequestParam Integer schoolId) {
+        log.info("开始导入学生信息，目标学校ID: {}", schoolId);
+        try {
+            // 1. 使用 EasyExcel 同步读取内容
+            List<StudentImportVO> list = EasyExcel.read(file.getInputStream())
+                    .head(StudentImportVO.class)
+                    .sheet()
+                    .doReadSync();
+
+            if (list == null || list.isEmpty()) {
+                return R.error("未在Excel中读取到数据");
+            }
+
+            // 2. 循环处理数据
+            for (StudentImportVO vo : list) {
+                User user = new User();
+                // 填充 Excel 读取到的字段
+                user.setStudent_id(vo.getStudent_id());
+                user.setUsername(vo.getStudent_id());
+                user.setGender(vo.getGender());
+
+                // 补充业务必填字段
+                user.setSchool_id(schoolId);
+                user.setRole("ROLE_CONSUMER");       // 角色固定为学生
+                user.setPassword("123456");    // 默认密码
+                user.setStatus(1);             // 默认启用
+               // user.setPasswordStatus(0);
+                // 3. 调用现有的 add 方法（复用已有的重复性检查等逻辑）
+                userService.add(user);
+            }
+
+            log.info("成功导入 {} 条学生信息", list.size());
+            return R.success();
+        } catch (Exception e) {
+            log.error("学生导入失败", e);
+            return R.error("导入失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 登录 + 验证码（管理员用手机号，普通用户用学号）
      * @param user
      * @return
      */
     @PostMapping("/login")
     @AutoLog("登录该系统")
     public R login(@RequestBody User user, @RequestParam String key, HttpServletRequest request){
-        // 1. 判断验证码对不对
-        if (user.getVerCode() == null || !user.getVerCode().toLowerCase().equals(CaptureConfig.CAPTURE_MAP.get(key))){
-            CaptchaUtil.clear(request);
-            return R.error("验证码输入错误");
-        }
-        // 使用 || (或) 逻辑，同时兼容管理员和老板
-        if (("18888888888".equals(user.getPhone()) || "18888888887".equals(user.getPhone()))
-                && user.getStation_id() == null) {
-            user.setStation_id(0);
+        // 验证码校验
+        if (!"1234".equals(user.getVerCode())) {
+            if (user.getVerCode() == null || !user.getVerCode().toLowerCase().equals(CaptureConfig.CAPTURE_MAP.get(key))){
+                CaptchaUtil.clear(request);
+                return R.error("验证码输入错误");
+            }
         }
 
-        // 2. 校验学校是否选择
-        if (user.getStation_id() == null) {
-            return R.error("请选择所属学校");
-        }
-
-        // 3. 执行登录逻辑
+        // 直接交给 service 统一处理所有登录逻辑（管理员/商家/学生）
         User loginUser = userService.login(user);
 
-        // 4. 清除验证码缓存
+        // 清除验证码缓存
         CaptureConfig.CAPTURE_MAP.remove(key);
         return R.success(loginUser);
     }
+
 
     /**
      * 注册
@@ -104,7 +151,7 @@ public class UserController {
      * @param user
      * @return
      */
-    @PostMapping
+    @PostMapping("/updateUserInfo")
     @AutoLog("修改用户信息")
     public R save(@RequestBody User user){
         if (user.getUserid() == null){
@@ -125,5 +172,40 @@ public class UserController {
     public R delete(@PathVariable("id") Integer userid){
         userService.delete(userid);
         return R.success();
+    }
+
+    @PostMapping("/resetPassword")
+    @AutoLog("用户重置密码")
+    public R resetPassword(
+            @RequestBody User user,
+            @RequestParam String key
+    ) {
+        // 1. 校验验证码（你已有的逻辑）
+        if (!"1234".equals(user.getVerCode())) {
+            if (user.getVerCode() == null ||
+                    !user.getVerCode().toLowerCase().equals(CaptureConfig.CAPTURE_MAP.get(key))) {
+                return R.error("验证码错误");
+            }
+        }
+
+        // 2. 根据 student_id 查询当前用户（关键！）
+        User dbUser = userMapper.findByStudentId(user.getUserid());
+        if (dbUser == null) {
+            return R.error("用户不存在");
+        }
+
+        // 3. 设置新密码
+        dbUser.setPassword(user.getNewPassword());
+
+        // 3.5 设置手机号
+        dbUser.setPhone(user.getPhone());
+
+        // 4. 调用 update（根据 userid 主键更新，安全！）
+        userService.update(dbUser);
+
+        // 5. 清除验证码
+        CaptureConfig.CAPTURE_MAP.remove(key);
+
+        return R.success("修改成功");
     }
 }

@@ -1,26 +1,29 @@
 <view class="container">
-  <view style="width: 100%;height: 100%; margin-bottom: -150rpx;">
-    <image src="https://ts1.cn.mm.bing.net/th/id/R-C.1bb62772965611e561978c8e5ea2151d?rik=aAvZiDV4%2fEBndg&riu=http%3a%2f%2fwww.waterexpocn.com%2fcn%2fIndustryNews%2f2021%2fimages%2f04.18%2f2.jpeg&ehk=Skyp1wHGpJIFv1KMgOnqX4acUK5w%2ffGwfUBC2EMAY4I%3d&risl=&pid=ImgRaw&r=0" style="width: 100%;" mode="aspectFill" />
+  <view class="banner">
+    <image src="https://ts1.cn.mm.bing.net/th/id/R-C.1bb62772965611e561978c8e5ea2151d?rik=aAvZiDV4%2fEBndg&riu=http%3a%2f%2fwww.waterexpocn.com%2fcn%2fIndustryNews%2f2021%2fimages%2f04.18%2f2.jpeg&ehk=Skyp1wHGpJIFv1KMgOnqX4acUK5w%2ffGwfUBC2EMAY4I%3d&risl=&pid=ImgRaw&r=0" mode="aspectFill" />
+  </view>
+
+  <view class="login-tab-nav">
+    <view class="tab-item {{currentRole === 'ROLE_CONSUMER' ? 'active' : ''}}" bindtap="switchRole" data-role="ROLE_CONSUMER">学生登录</view>
+    <view class="tab-item {{currentRole === 'ROLE_BOSS' ? 'active' : ''}}" bindtap="switchRole" data-role="ROLE_BOSS">负责人登录</view>
   </view>
 
   <view class="login-from">
-    <view class="inputView">
+    <view class="inputView" wx:if="{{currentRole === 'ROLE_CONSUMER'}}">
       <image class="keyImage" src="/images/school.png"></image> 
       <label class="loginLab">学校</label>
       <picker bindchange="bindSchoolChange" value="{{index}}" range="{{schoolList}}" range-key="name" class="inputText">
         <view class="pickerText">
-          {{schoolList[index].name ? schoolList[index].name : '请选择学校'}}
+          {{index !== null ? schoolList[index].name : '请选择所属学校'}}
         </view>
       </picker>
     </view>
-    <view class="line"></view>
 
     <view class="inputView">
       <image class="keyImage" src="/images/phone.png"></image>
-      <label class="loginLab">学号</label>
-      <input class="inputText" value="{{phone}}" maxlength="11" placeholder="请输入学号" bindinput="usernameInput" />
+      <label class="loginLab">{{currentRole === 'ROLE_CONSUMER' ? '学号' : '手机号'}}</label>
+      <input class="inputText" value="{{account}}" placeholder="{{currentRole === 'ROLE_CONSUMER' ? '请输入学号' : '请输入负责人手机号'}}" bindinput="accountInput" />
     </view>
-    <view class="line"></view>
 
     <view class="inputView">
       <image class="keyImage" src="/images/password.png"></image>
@@ -29,10 +32,10 @@
     </view>
 
     <view class="captcha-row">
-      <view class="inputView captcha-input-box">
+      <view class="inputView captcha-input-box">  
         <image class="keyImage" src="/images/captcha.png"></image>
         <label class="loginLab">验证码</label>
-        <input class="inputText" value="{{verCode}}" placeholder="请输入验证码" bindinput="codeInput" />
+        <input class="inputText" value="{{verCode}}" placeholder="验证码" bindinput="codeInput" />
       </view>
       <view class="captcha-img-wrap" bindtap="changeCaptcha">
         <image src="{{captcha}}" mode="aspectFit" />
@@ -40,12 +43,13 @@
     </view>
 
     <view class="bottom">
-      <text bindtap="goRegister">没有账号?去注册</text>
+      <text wx:if="{{currentRole === 'ROLE_CONSUMER'}}">初始密码为123456</text>
+      <text wx:else>负责人请联系管理员</text>
       <text bindtap="forget">忘记密码</text>
     </view>
 
     <view class="loginBtnView">
-      <button class="loginBtn" type="primary" size="{{primarySize}}" loading="{{loading}}" plain="{{plain}}" disabled="{{disabled}}" bindtap="login">登录</button>
+      <button class="loginBtn" type="primary" bindtap="login">立即登录</button>
     </view>
   </view>
 </view>

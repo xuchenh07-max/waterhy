@@ -18,8 +18,8 @@ public class Address {
     private Long addressid;
 
     //用户名
-    @Column(name = "username")
-    private String username;
+    @Column(name = "student_id")
+    private String student_id;
 
     //收货手机号
     @Column(name = "phone")

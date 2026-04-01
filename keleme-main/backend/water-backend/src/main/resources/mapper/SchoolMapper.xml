@@ -4,12 +4,17 @@
 <mapper namespace="com.water.mapper.SchoolMapper">
 
     <select id="findBySearch" resultType="com.water.pojo.School">
-        SELECT * FROM school
+        SELECT
+        s.*,
+        st.sname as stationName
+        FROM school s
+        LEFT JOIN stations st ON s.station_id = st.sid
         <where>
             <if test="params != null and params.name != null and params.name != ''">
-                and name like concat('%', #{params.name}, '%')
+                AND s.name LIKE CONCAT('%', #{params.name}, '%')
             </if>
         </where>
+        ORDER BY s.id DESC
     </select>
 
 </mapper>

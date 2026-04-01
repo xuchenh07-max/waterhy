@@ -28,11 +28,11 @@ public interface AddressMapper extends Mapper<Address> {
 
     /**
      * 根据用户名模糊查询
-     * @param username
+     * @param student_id
      * @return
      */
-    @Select("select * from address where username = #{username} limit 1;")
-    Address findByName(@Param("username") String username);
+    @Select("select * from address where student_id = #{student_id} limit 1;")
+    Address findByName(@Param("student_id") String student_id);
 
 
     List<Address> getAddressById(Integer id);

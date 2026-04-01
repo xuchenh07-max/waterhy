@@ -46,6 +46,7 @@
             </template>
             <el-menu-item-group>
               <el-menu-item index="/users">用户管理</el-menu-item>
+              <el-menu-item index="/school">学校管理</el-menu-item>
               <el-menu-item index="/ticket">水票管理</el-menu-item>
               <el-menu-item index="/log">日志管理</el-menu-item>
               <el-menu-item index="/address">地址管理</el-menu-item>

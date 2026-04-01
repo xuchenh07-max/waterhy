@@ -15,7 +15,7 @@ import java.io.Serializable;
 @Data
 @Table(name = "stations")
 public class Stations {
-    //主键id
+    //主键 id
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) //表示主键且自增
     private Integer sid;
@@ -48,19 +48,15 @@ public class Stations {
     @Column(name = "distribution")
     private String distribution;
 
+
+    //以下字段不存入数据库，仅用于接收前端传递的老板信息
+    @Transient
+    private String bossPhone;
+
+    @Transient
+    private String bossPassword;
+
+    // 最小修改：新增老板性别临时字段，用于接收前端传值
+    @Transient
+    private String bossGender;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

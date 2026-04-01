@@ -53,7 +53,7 @@ public class AddressServiceImpl implements AddressService {
     @Override
     public void add(Address address) {
         //1.用户名一定要有，否则不让新增（后面需要用户名登录）
-        if (address.getUsername() == null || "".equals(address.getUsername())){
+        if (address.getStudent_id() == null || "".equals(address.getStudent_id())){
             throw new CustomException("收货人名称不能为空");
         }
         addressMapper.insertSelective(address);

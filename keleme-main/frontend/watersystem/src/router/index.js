@@ -15,18 +15,17 @@ import AddressView from '@/views/AddressView'
 import OrderView from '../views/OrderView.vue'
 import LogView from '../views/LogView.vue'
 import HelpView from '@/views/HelpView' 
-
+// 1. 引入新组件
+import SchoolView from '../views/SchoolList.vue' 
 
 Vue.use(VueRouter)
 
 const routes = [
-  //登录
   {
     path: '/login',
     name: 'Login',
     component: LoginView
   },
-  //注册
   {
     path: '/register',
     name: 'Register',
@@ -37,59 +36,57 @@ const routes = [
     name: 'Layout',
     component: LayoutView,
     children: [
-      // 首页
       {
         path: '',
         name: 'home',
         component: HomeView
       },
-      //用户信息
       {
         path: 'users',
         name: 'users',
         component: UsersView
       },
-      //关于我们
+      // 2. 添加学校管理子路由
+      {
+        path: 'school',
+        name: 'school',
+        component: SchoolView
+      },
       {
         path: 'about',
         name: 'about',
         component: AboutView
       },
-      //商品管理
       {
         path: 'good',
         name: 'good',
         component: GoodView
       },
-      //收货地址管理
       {
         path: 'address',
         name: 'address',
         component: AddressView
       },
-      //分类管理
       {
         path: 'type',
         name: 'type',
         component: TypeView
       },
-      //水站管理
       {
         path: 'station',
         name: 'station',
         component: StationView
-      },{ //水站人员管理
+      },
+      { 
         path: 'employee',
         name: 'employee',
         component: EmployView
       },
-      //水票管理
       {
         path: 'ticket',
         name: 'ticket',
         component: TicketView
       },
-      //订单管理
       {
         path: 'order',
         name: 'order',
@@ -99,14 +96,14 @@ const routes = [
         path: 'log',
         name: 'log',
         component: LogView
-      },{
+      },
+      {
         path: 'help',
         name: 'help',
         component: HelpView
       },
     ]
   },
-  
 ]
 
 const router = new VueRouter({
@@ -114,7 +111,7 @@ const router = new VueRouter({
   base: process.env.BASE_URL,
   routes
 })
-//路由守卫
+
 router.beforeEach((to,from,next) =>{
   if(to.path === '/login' || to.path === '/register'){
     next();

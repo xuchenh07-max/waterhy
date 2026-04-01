@@ -19,6 +19,11 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY) //表示主键且自增
     private Long userid;
 
+
+    //学号
+    @Column(name = "student_id")
+    private String student_id;
+
     //用户名
     @Column(name = "username")
     private String username;
@@ -26,6 +31,10 @@ public class User {
     //密码
     @Column(name = "password")
     private String password;
+
+    //新密码
+    @Column(name = "newPassword")
+    private String newPassword;
 
     //电话
     @Column(name = "phone")
@@ -47,7 +56,11 @@ public class User {
     @Column(name = "jifen")
     private Integer jifen;
 
-    //水站id/学校id
+    //学校 id（关联 school 表的 id）
+    @Column(name = "school_id")
+    private Integer school_id;
+
+    //水站 id（关联 stations 表的 sid，水站老板和配送员需要设置）
     @Column(name = "station_id")
     private Integer station_id;
 
@@ -58,5 +71,12 @@ public class User {
     //登录验证码
     @Transient
     private String verCode;
+
+    @Column(name = "status")
+    private Integer status;
+
+//    //密码状态（0=初始密码，1=已修改）
+//    @Column(name = "password_status")
+//    private Integer passwordStatus;
 
 }

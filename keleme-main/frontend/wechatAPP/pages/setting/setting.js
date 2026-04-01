@@ -33,7 +33,7 @@ Page({
         avatar: userinfo.avatar,
         gender: userinfo.gender,
         username: userinfo.username,
-        phone: userinfo.phone,
+        student_id: userinfo.studentId,
         token: userinfo.token,
       })
     }
@@ -155,7 +155,7 @@ Page({
     userinfo.avatar = this.data.avatar
     userinfo.username = this.data.username
     userinfo.gender = this.data.gender
-    userinfo.phone = this.data.phone
+    userinfo.studentId = this.data.student_id
     return userinfo
   },
 

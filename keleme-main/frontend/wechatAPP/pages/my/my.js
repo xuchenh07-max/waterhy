@@ -1,4 +1,8 @@
 import Dialog from '@vant/weapp/dialog/dialog';
+
+// 定义后端接口基础路径（根据你 login.js 中的配置保持一致）
+const baseUrl = "http://localhost:8080/api"
+
 Page({
   data: {
     jifen: 100,
@@ -8,11 +12,18 @@ Page({
     userinfo: {}
   },
 
-
   onLoad(options) {},
+
   onShow() {
     var userinfo = wx.getStorageSync('userinfo')
     if (userinfo) {
+      // --- 核心修改：拼接后端文件访问地址 ---
+      // 假设你的后端访问文件的接口是 /files/文件名
+      if (userinfo.avatar && !userinfo.avatar.startsWith('http')) {
+        userinfo.avatar = baseUrl + "/files/" + userinfo.avatar;
+      }
+      // ------------------------------------
+
       this.setData({
         userinfo,
         haveUserInfo: true,
@@ -26,17 +37,18 @@ Page({
       url: '/pages/login/login',
     })
   },
+
   // 查看头像
   previewImage(e) {
     var url = this.data.userinfo.avatar
+    if (!url) return;
     wx.previewImage({
-      current: url, // 当前显示图片的链接
-      urls: [url] // 需要预览的图片链接列表
+      current: url,
+      urls: [url]
     })
   },
 
-
-  // 返利
+  // 后续方法保持不变...
   payBack() {
     var money = this.data.money
     Dialog.confirm({
@@ -45,14 +57,10 @@ Page({
         confirmButtonText: '去提现',
         cancelButtonText: '确定'
       })
-      .then(() => {
-        // on confirm
-      })
-      .catch(() => {
-        // on cancel
-      });
+      .then(() => {})
+      .catch(() => {});
   },
-  // 积分
+
   jifen() {
     var jifen = this.data.jifen
     wx.showModal({
@@ -61,7 +69,6 @@ Page({
       cancelText: '确定',
       confirmText: '前往商城',
       complete: (res) => {
-        if (res.cancel) {}
         if (res.confirm) {
           wx.navigateTo({
             url: '/pages/shopmall/shopmall',
@@ -70,23 +77,18 @@ Page({
       }
     })
   },
-  // 红包
-  redpacket() {
 
-  },
-  // 前往设置
+  redpacket() {},
+
   goSetting() {
     wx.navigateTo({
       url: '/pages/setting/setting',
     })
   },
-  // 联系客服
-  contact() {
 
-  },
-  // 清除个人信息
+  contact() {},
+
   clearInfo() {
-    // wx.clearStorageSync()  // 清除所有的本地存储
     try {
       wx.removeStorageSync("userinfo");
       wx.showToast({
@@ -100,7 +102,7 @@ Page({
       console.error("清除信息失败：", error);
     }
   },
-  // 抽奖
+
   lottery() {
     wx.navigateTo({
       url: '/pages/lottery/lottery',

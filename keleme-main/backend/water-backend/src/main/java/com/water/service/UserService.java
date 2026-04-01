@@ -46,7 +46,7 @@ public interface UserService {
     void delete(Integer userid);
 
     /**
-     * 登录（支持手机号、密码、学校ID多重校验）
+     * 登录（支持学号、密码、学校ID多重校验）
      * @param user
      * @return
      */
