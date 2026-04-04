@@ -4,7 +4,7 @@
 <mapper namespace="com.water.mapper.TicketMapper">
     <select id="findBySearch" resultType="com.water.pojo.Ticket">
         SELECT ticket.*,
-        stations.sname as stationsName ,user.student_id as student_Id
+        stations.sname as stationsName ,user.student_num as student_Num
         from ticket
             LEFT JOIN user on  ticket.t_userid = user.userid
             LEFT JOIN stations on ticket.t_stationid = stations.sid

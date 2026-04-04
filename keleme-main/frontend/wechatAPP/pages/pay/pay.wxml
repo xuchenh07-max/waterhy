@@ -6,11 +6,10 @@
   <view wx:else class="addressInfo" bindtap="chooseAddress">
     <view class="title">
       <van-icon name="location-o" />
-      <view>{{selectedAddress.detailaddress}}</view>
+      <view>{{selectedAddress.buildingName}}</view>
     </view>
     <view class="userinfo">
-      <text>{{selectedAddress.username}}</text>
-      <text> {{selectedAddress.phone}}</text>
+      <text>{{selectedAddress.room_number}}</text>
     </view>
     <van-icon custom-class="chooseAddress" name="arrow" />
   </view>

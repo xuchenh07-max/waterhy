@@ -6,6 +6,9 @@ App({
   },
   globalData: {
     userinfo: {},
+    schoolList:[],
+    selectedSchoolIndex:0,
+    userinfo:null,
     jingweidu: {
       weidu: "",
       jingdu: ""

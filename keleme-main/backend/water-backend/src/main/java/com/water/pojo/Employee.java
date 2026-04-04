@@ -41,9 +41,9 @@ public class Employee {
     @Column(name = "age")
     private Integer age;
 
-    //员工所属水站id
+    //员工所属水站 id
     @Column(name = "station_id")
-    private Integer station_id;
+    private Integer stationId;
 
     @Transient
     private String stationName;

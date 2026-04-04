@@ -13,5 +13,5 @@ import lombok.Data;
 public class OrderItem {
     private Integer count;
     private Integer goodid;
-    private Integer station_id;
+    private Integer stationId;
 }

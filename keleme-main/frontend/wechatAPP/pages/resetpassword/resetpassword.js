@@ -99,8 +99,19 @@ Page({
     }).then(res => {
       wx.hideLoading();
       if (res.code == 200 || res.code == 0) {
-        wx.showToast({ title: res.msg || '修改成功'});
+        wx.showToast({ title: res.msg || '修改成功',
+        duration:500
+        
+    });
+    setTimeout(() => {
+      if (wx.getStorageSync('userinfo').password === '123456') {
+          wx.redirectTo({ url: '/pages/addaddress/addaddress' });
       } else {
+          wx.navigateBack();
+      }
+  }, 500);
+            } 
+      else {
         wx.showToast({ title: res.msg || '修改失败', icon: 'none' });
         this.getCaptcha();
       }

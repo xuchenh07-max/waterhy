@@ -23,11 +23,88 @@
     "miniprogram": {
       "list": [
         {
+          "name": "pages/orderdetail/orderdetail",
+          "pathName": "pages/orderdetail/orderdetail",
+          "query": "orderNo=2040394775575793664",
+          "scene": null,
+          "launchMode": "default"
+        },
+        {
+          "name": "pages/pay/pay",
+          "pathName": "pages/pay/pay",
+          "query": "good=%257B%2522goodid%2522%253A1%252C%2522goodname%2522%253A%2522%25E5%2593%2587%25E5%2593%2588%25E5%2593%2588%25E7%259F%25BF%25E6%25B3%2589%25E6%25B0%25B4%2522%252C%2522cover%2522%253A%25221694357554850%2522%252C%2522size%2522%253A%2522330ml%2522%252C%2522oldprice%2522%253A1.8%252C%2522newprice%2522%253A2%252C%2522typeId%2522%253A1%252C%2522stationId%2522%253A1%252C%2522sold%2522%253A472%252C%2522quantity%2522%253A1157%252C%2522description%2522%253A%2522%25E5%2593%2587%25E5%2593%2588%25E5%2593%2588%25E7%259F%25BF%25E6%25B3%2589%25E6%25B0%25B4%2522%252C%2522typeName%2522%253Anull%252C%2522stationsName%2522%253Anull%257D&count=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/ordermy/ordermy",
+          "pathName": "pages/ordermy/ordermy",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/order/order",
+          "pathName": "pages/order/order",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "adminindex",
+          "pathName": "pages/boss/adminindex/adminindex",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/boss/myadmin/myadmin",
+          "pathName": "pages/boss/myadmin/myadmin",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/boss/usersearch/usersearch",
+          "pathName": "pages/boss/usersearch/usersearch",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/setting/setting",
+          "pathName": "pages/setting/setting",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/myticket/myticket",
+          "pathName": "pages/myticket/myticket",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/cart/cart",
+          "pathName": "pages/cart/cart",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/address/address",
+          "pathName": "pages/address/address",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "pages/resetpassword/resetpassword",
           "pathName": "pages/resetpassword/resetpassword",
           "query": "",
-          "scene": null,
-          "launchMode": "default"
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "pages/my/my",
@@ -46,13 +123,6 @@
         {
           "name": "pages/index/index",
           "pathName": "pages/index/index",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "pages/school_choose/school_choose",
-          "pathName": "pages/school_choose/school_choose",
           "query": "",
           "launchMode": "default",
           "scene": null

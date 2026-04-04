@@ -1,6 +1,5 @@
 package com.water.service.impl;
 
-import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.water.exception.CustomException;
 import com.water.mapper.SchoolMapper;
@@ -25,7 +24,7 @@ public class SchoolServiceImpl implements SchoolService {
     @Override
     public PageInfo<School> findBySearch(Params params) {
         // 1. 开启分页 (严格对应你 StationsServiceImpl 的逻辑)
-        PageHelper.startPage(params.getPageNum(), params.getPageSize());
+        com.github.pagehelper.PageHelper.startPage(params.getPageNum(), params.getPageSize());
 
         // 2. 调用 mapper 查询 (对应的 xml 你已经写好了)
         List<School> list = schoolMapper.findBySearch(params);
@@ -61,5 +60,10 @@ public class SchoolServiceImpl implements SchoolService {
     @Override
     public School findById(Integer id) {
         return schoolMapper.selectByPrimaryKey(id);
+    }
+
+    @Override
+    public List<School> findSchoolsByStationId(Integer stationId) {
+        return schoolMapper.findSchoolsByStationId(stationId);
     }
 }

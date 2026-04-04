@@ -28,20 +28,20 @@ public interface UserMapper extends Mapper<User> {
 
     /**
      * 根据学号模糊查询
-     * @param student_id
+     * @param student_num
      * @return
      */
-    @Select("select * from user where student_id = #{student_id} limit 1;")
-    User findByName(@Param("student_id") String student_id);
+    @Select("select * from user where student_num = #{student_num} limit 1;")
+    User findByName(@Param("student_num") String student_num);
 
     /**
      * 根据学号、密码、学校 ID 精准查询登录用户
-     * @param studentId
+     * @param studentNum
      * @param password
      * @param schoolId
      * @return
      */
-    User findByStudentIdAndPassAndSchoolId(@Param("studentId") String studentId, @Param("password") String password, @Param("schoolId") Integer schoolId);
+    User findByStudentNumAndPassAndSchoolId(@Param("studentNum") String studentNum, @Param("password") String password, @Param("schoolId") Integer schoolId);
 
     /**
      * 根据手机号、密码、学校 ID 精准查询登录用户（管理员登录）
@@ -62,8 +62,8 @@ public interface UserMapper extends Mapper<User> {
     @Select("select * from user where phone = #{phone} limit 1;")
     User findByPhone(@Param("phone") String phone);
 
-    @Select("select * from user where userid = #{userid} limit 1;")
-    User findByStudentId(@Param("userid") Long userid);
+    @Select("select * from user where user_id = #{userid} limit 1;")
+    User findByStudentNum(@Param("userid") Long userid);
 
 }
 

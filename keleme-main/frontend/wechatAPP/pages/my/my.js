@@ -15,6 +15,16 @@ Page({
   onLoad(options) {},
 
   onShow() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      const tabBar = this.getTabBar();
+      tabBar.updateList(); 
+      const list = tabBar.data.list;
+      // 注意这里对应 my
+      const index = list.findIndex(item => item.pagePath === '/pages/my/my');
+      if (index > -1) {
+        tabBar.setData({ selected: index });
+      }
+    }
     var userinfo = wx.getStorageSync('userinfo')
     if (userinfo) {
       // --- 核心修改：拼接后端文件访问地址 ---

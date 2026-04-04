@@ -14,13 +14,23 @@ Page({
     this.getAllOrder()
   },
   onShow() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      const tabBar = this.getTabBar();
+      tabBar.updateList(); 
+      const list = tabBar.data.list;
+      // 注意这里对应 order
+      const index = list.findIndex(item => item.pagePath === '/pages/order/order');
+      if (index > -1) {
+        tabBar.setData({ selected: index });
+      }
+    }
     this.getAllOrder()
   },
 
   // 获取所有订单
   getAllOrder() {
     var userinfo = wx.getStorageSync('userinfo')
-    get("/order/" + userinfo.userid).then((res) => {
+    get("/order/" + userinfo.userId).then((res) => {
       var noPayOrders = [];
       var watingOrders = [];
       var sendingOrders = [];

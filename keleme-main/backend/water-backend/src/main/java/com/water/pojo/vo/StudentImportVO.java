@@ -7,7 +7,7 @@ import lombok.Data;
 public class StudentImportVO {
 
     @ExcelProperty("学号")
-    private String student_id; // 变量名必须是这个
+    private String studentNum; // 变量名必须是这个
 
     @ExcelProperty("姓名")
     private String name;

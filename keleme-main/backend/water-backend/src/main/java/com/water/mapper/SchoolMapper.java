@@ -19,11 +19,25 @@ public interface SchoolMapper extends Mapper<School> {
 
     /**
      * 分页及模糊查询（对应 SchoolMapper.xml 中的实现）
+     *
+     * @param params 查询参数，包含分页和模糊查询条件
+     * @return 查询结果列表
      */
     List<School> findBySearch(@Param("params") Params params);
 
     /**
+     * 根据站点ID查询学校
+     *
+     * @param stationId 站点ID
+     * @return 学校信息列表
+     */
+    List<School> findSchoolsByStationId(Integer stationId);
+
+    /**
      * 根据学校名称查询单条记录
+     *
+     * @param name 学校名称
+     * @return 匹配的学校信息
      */
     @Select("select * from school where name = #{name} limit 1;")
     School findByName(@Param("name") String name);

@@ -63,9 +63,9 @@ Page({
         if (res.code == 200) {
           wx.setStorageSync('userinfo', userinfo)
           // 更新用户的抽奖记录， 保存到本地存储中
-          wx.setStorageSync(`${today}-${userinfo.userid}`, {
+          wx.setStorageSync(`${today}-${userinfo.userId}`, {
             date: `${today}`,
-            userid: userinfo.userid
+            userid: userinfo.userId
           });
           that.setData({
             jifen: userinfo.jifen

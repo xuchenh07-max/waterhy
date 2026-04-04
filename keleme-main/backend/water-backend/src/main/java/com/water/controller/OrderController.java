@@ -102,11 +102,25 @@ public class OrderController {
     @PostMapping("/create")
     public R save(@RequestBody Params params) {
         System.out.println("收到下单请求: " + params);
+        
+        // 调试日志：打印接收到的参数
+        if (params.getAddress() != null) {
+            System.out.println("地址信息: " + params.getAddress());
+            System.out.println("地址用户ID: " + params.getAddress().getAddress_userid());
+        }
+        if (params.getUserid() != null) {
+            System.out.println("Params中的用户ID: " + params.getUserid());
+        }
 
         // 获取传入的商品列表（来自前端选择）
         List<OrderItem> inputGoods = params.getGoodList();
         if (inputGoods == null || inputGoods.isEmpty()) {
             return R.error("未选择商品");
+        }
+        
+        // 校验地址信息
+        if (params.getAddress() == null) {
+            return R.error("地址信息不能为空");
         }
 
         // 存储匹配到的数据库商品对象
@@ -154,7 +168,25 @@ public class OrderController {
             orders.setOrdernum(orderId);
             orders.setMoney(params.getOrders().getMoney());
             orders.setCreatetime(DateUtil.now());
-            orders.setOrder_userid(params.getAddress().getAddress_userid());
+            
+            // 设置用户ID - 优先从地址对象获取，其次从params直接获取
+            Long userId = params.getAddress().getAddress_userid();
+            System.out.println("从地址对象获取的用户ID: " + userId);
+            
+            // 如果地址对象中没有用户ID，尝试从params中获取
+            if (userId == null && params.getUserid() != null) {
+                userId = params.getUserid().longValue();
+                System.out.println("从params获取的用户ID: " + userId);
+            }
+            
+            // 最终校验：用户ID不能为空
+            if (userId == null) {
+                System.err.println("错误：用户ID为空，无法创建订单");
+                return R.error("用户信息异常，请重新登录");
+            }
+            
+            System.out.println("最终使用的用户ID: " + userId);
+            orders.setOrder_userid(userId);
             orders.setAddress_id(params.getAddress().getAddressid());
             orders.setRemark(params.getOrders().getRemark());
 

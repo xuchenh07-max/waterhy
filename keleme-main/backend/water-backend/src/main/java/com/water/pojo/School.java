@@ -27,7 +27,7 @@ public class School {
 
     // 该学校选择的水站 id（关联 stations 表的 sid）
     @Column(name = "station_id")
-    private Integer station_id;
+    private Integer stationId;
 
     // 学校详细地址（方便水站配送定位）
     @Column(name = "address")

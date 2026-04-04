@@ -60,25 +60,23 @@ export default {
   methods: {
     login() {
       // 定义管理员账号列表
-      const adminPhones = ['18888888888', '18888888887'];
+      const adminPhones = ['18888888888'];
       // 定义负责人账号列表（根据实际需求配置）
-      const bossPhones = ['13999999999', '13888888888'];  // 负责人手机号示例
+      //const bossPhones = ['13999999999', '13888888888'];  // 负责人手机号示例
 
       // 根据手机号自动设置角色
       if (adminPhones.includes(this.user.phone)) {
         this.user.role = 'ROLE_ADMIN';
         this.user.station_id = 0;
-      } else if (bossPhones.includes(this.user.phone)) {
-        this.user.role = 'ROLE_BOSS';  // 👈 设置为负责人角色
-        this.user.station_id = 1;  // 根据实际站点ID设置
       } else {
-        this.user.role = 'ROLE_STUDENT';
+        this.user.role = 'ROLE_BOSS';
         // 学生不需要 station_id，或者设置为空
       }
 
       // 发送登录请求
       request.post('/user/login?key=' + this.key, this.user).then(res => {
         if (res.code === '200') {
+          this.$store.commit('SET_LOGIN_USER', res.data);
           const loading = this.$loading({
             lock: true,
             text: 'Loading',
@@ -88,15 +86,15 @@ export default {
           setTimeout(() => {
             loading.close();
             this.$message.success('登录成功');
-            localStorage.setItem('user', JSON.stringify(res.data));
-
+            // localStorage.setItem('user', JSON.stringify(res.data));
+            
             // 根据角色跳转到不同页面
             if (res.data.role === 'ROLE_ADMIN') {
               this.$router.push('/');  // 管理员页面
             } else if (res.data.role === 'ROLE_BOSS') {
-              this.$router.push('/boss');   // 负责人页面
+              this.$router.push('/bossHome');
             } else {
-              this.$router.push('/');       // 学生页面
+              this.$router.push('/');
             }
           }, 1200);
         } else {

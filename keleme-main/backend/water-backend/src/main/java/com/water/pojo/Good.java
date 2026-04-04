@@ -41,11 +41,11 @@ public class Good {
 
     //商品类别
     @Column(name = "type_id")
-    private Integer type_id;
-
-    //水站id
+    private Integer typeId;
+    
+    //水站 id
     @Column(name = "station_id")
-    private Integer station_id;
+    private Integer stationId;
 
     //商品已售数量
     @Column(name = "sold")

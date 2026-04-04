@@ -86,4 +86,17 @@ public class SchoolController {
         School school = schoolService.findById(id);
         return R.success(school);
     }
+    
+    /**
+     * 根据站点 ID 查询学校列表
+     * 对应请求：GET /api/school/byStation/{stationId}
+     */
+    @GetMapping("/byStation/{stationId}")
+    public R findSchoolsByStationId(@PathVariable("stationId") Integer stationId) {
+        System.out.println("=== 接收到请求：根据站点 ID 查询学校 ===");
+        System.out.println("stationId: " + stationId);
+        List<School> schools = schoolService.findSchoolsByStationId(stationId);
+        System.out.println("查询结果数量：" + (schools != null ? schools.size() : 0));
+        return R.success(schools);
+    }
 }

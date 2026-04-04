@@ -53,9 +53,9 @@ public class AddressServiceImpl implements AddressService {
     @Override
     public void add(Address address) {
         //1.用户名一定要有，否则不让新增（后面需要用户名登录）
-        if (address.getStudent_id() == null || "".equals(address.getStudent_id())){
-            throw new CustomException("收货人名称不能为空");
-        }
+        // if (address.getStudentNum() == null || "".equals(address.getStudentNum())){
+        //     throw new CustomException("收货人名称不能为空");
+        // }
         addressMapper.insertSelective(address);
     }
 
@@ -85,6 +85,11 @@ public class AddressServiceImpl implements AddressService {
     @Override
     public Address getAddressByAddrid(Long id) {
         return addressMapper.selectByPrimaryKey(id);
+    }
+
+    @Override
+    public Address checkAddressExists(Long userId, Integer buildingId, String roomNumber) {
+        return addressMapper.checkAddressExists(userId, buildingId, roomNumber);
     }
 
 }

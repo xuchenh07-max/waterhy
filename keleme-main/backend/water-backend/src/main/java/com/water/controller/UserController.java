@@ -66,12 +66,12 @@ public class UserController {
             for (StudentImportVO vo : list) {
                 User user = new User();
                 // 填充 Excel 读取到的字段
-                user.setStudent_id(vo.getStudent_id());
-                user.setUsername(vo.getStudent_id());
+                user.setStudentNum(vo.getStudentNum());
+                user.setUsername(vo.getStudentNum());
                 user.setGender(vo.getGender());
 
                 // 补充业务必填字段
-                user.setSchool_id(schoolId);
+                user.setSchoolId(schoolId);
                 user.setRole("ROLE_CONSUMER");       // 角色固定为学生
                 user.setPassword("123456");    // 默认密码
                 user.setStatus(1);             // 默认启用
@@ -154,7 +154,7 @@ public class UserController {
     @PostMapping("/updateUserInfo")
     @AutoLog("修改用户信息")
     public R save(@RequestBody User user){
-        if (user.getUserid() == null){
+        if (user.getUserId() == null){
             userService.add(user);
         }else{
             userService.update(user);
@@ -188,8 +188,8 @@ public class UserController {
             }
         }
 
-        // 2. 根据 student_id 查询当前用户（关键！）
-        User dbUser = userMapper.findByStudentId(user.getUserid());
+        // 2. 根据 student_num 查询当前用户（关键！）
+        User dbUser = userMapper.findByStudentNum(user.getUserId());
         if (dbUser == null) {
             return R.error("用户不存在");
         }

@@ -22,9 +22,9 @@ public class UserLoginTest {
         // --- 测试 1: 验证数据库已有用户 (对应你截图中的 ID 3) ---
         System.out.println("====== 开始测试：已有用户登录 ======");
         User existingUser = new User();
-        existingUser.setStudent_id("2022589"); // 截图中的学号
+        existingUser.setStudentNum("2022589"); // 截图中的学号
         existingUser.setPassword("123456");     // 截图中的密码
-        existingUser.setSchool_id(2);          // 截图中的北京大学 ID
+        existingUser.setSchoolId(2);          // 截图中的北京大学 ID
 
         try {
             User res1 = userService.login(existingUser);
@@ -39,13 +39,13 @@ public class UserLoginTest {
         // --- 测试 2: 验证方案A (不存在的用户 + 初始密码) ---
         System.out.println("\n====== 开始测试：方案A自动注册 ======");
         User newUser = new User();
-        newUser.setStudent_id("TEST999"); // 一个数据库里绝对没有的学号
+        newUser.setStudentNum("TEST999"); // 一个数据库里绝对没有的学号
         newUser.setPassword("123456");    // 必须是初始密码
-        newUser.setStation_id(1);         // 清华大学
+        newUser.setStationId(1);         // 清华大学
 
         try {
             User res2 = userService.login(newUser);
-            System.out.println("方案A成功！新用户已自动创建并登录，ID为: " + res2.getUserid());
+            System.out.println("方案A成功！新用户已自动创建并登录，ID为: " + res2.getUserId());
         } catch (Exception e) {
             System.err.println("方案A失败：" + e.getMessage());
         }
@@ -53,7 +53,7 @@ public class UserLoginTest {
         // --- 测试 3: 验证异常情况 (学号为空) ---
         System.out.println("\n====== 开始测试：边界值校验 (学号为空) ======");
         User nullUser = new User();
-        nullUser.setStudent_id("");
+        nullUser.setStudentNum("");
 
         try {
             userService.login(nullUser);

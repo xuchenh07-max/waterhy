@@ -166,7 +166,7 @@ Page({
       detailaddress: this.data.detailAddress,
       weidu: this.data.latitude.toString(),
       jingdu: this.data.longitude.toString(),
-      address_userid: userinfo.userid
+      address_userid: userinfo.userId
     }
     if (this.validateForm()) {
       // 表单校验通过，执行提交操作

@@ -16,7 +16,17 @@ import OrderView from '../views/OrderView.vue'
 import LogView from '../views/LogView.vue'
 import HelpView from '@/views/HelpView' 
 // 1. 引入新组件
-import SchoolView from '../views/SchoolList.vue' 
+import SchoolView from '../views/SchoolView.vue' 
+// import BossSchoolView from '../views/BossSchoolView.vue' 
+import BossEmployView from '../views/BossEmployView.vue' 
+import BossGoodView from '../views/BossGoodView.vue'
+import BossUsersView from '../views/BossUsersView.vue'
+import BossTypeView from '../views/BossTypeView.vue'
+import BossHomeView from '../views/BossHomeView.vue'
+import BossLayoutView from '../views/BossLayoutView.vue'
+import BossOrderView from '../views/BossOrderView.vue'
+
+
 
 Vue.use(VueRouter)
 
@@ -102,8 +112,52 @@ const routes = [
         name: 'help',
         component: HelpView
       },
+
     ]
   },
+  {
+    path: '/',
+    name: 'bossLayout',
+    component: BossLayoutView,
+    children: [
+      {
+        path: 'bossEmploy',
+        name: 'bossEmploy',
+        component: BossEmployView
+      },
+      {
+        path: 'bossGood',
+        name: 'bossGood',
+        component: BossGoodView
+      },
+      // {
+      //   path: 'bossSchool',
+      //   name: 'bossSchool',
+      //   component: BossSchoolView
+      // },
+      {
+        path: 'bossType',
+        name: 'bossType',
+        component:BossTypeView
+      },
+      {
+        path: 'bossUsers',
+        name: 'bossUsers',
+        component:BossUsersView
+      },
+      {
+        path: 'bossHome',
+        name: 'bossHome',
+        component:BossHomeView
+      },
+      {
+        path: 'bossOrder',
+        name: 'bossOrder',
+        component:BossOrderView
+      },
+    ]
+  },
+  
 ]
 
 const router = new VueRouter({
@@ -113,7 +167,7 @@ const router = new VueRouter({
 })
 
 router.beforeEach((to,from,next) =>{
-  if(to.path === '/login' || to.path === '/register'){
+  if(to.path === '/login' ){
     next();
   }
   const user = localStorage.getItem('user');

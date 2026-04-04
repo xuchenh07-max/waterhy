@@ -45,19 +45,38 @@ public class AddressController {
 
 
     /**
-     * 新增和修改
+     * 新增地址
+     * 如果该用户的该楼栋和房间号已存在，则提示已存在，否则直接新增
      * @param address
      * @return
      */
     @PostMapping
     public R save(@RequestBody Address address){
-        //判断用户id是否为空，为空则新增，否则为修改
-        if (address.getAddressid() == null){
-            addressService.add(address);
-        }else{
-            addressService.update(address);
+        // 参数校验
+        if (address.getAddress_userid() == null) {
+            return R.error("用户ID不能为空");
         }
-        return R.success();
+        if (address.getBuildingId() == null) {
+            return R.error("楼宇ID不能为空");
+        }
+        if (address.getRoomNumber() == null || address.getRoomNumber().trim().isEmpty()) {
+            return R.error("房间号不能为空");
+        }
+        
+        // 检查该用户的该楼栋和房间号是否已存在
+        Address existingAddress = addressService.checkAddressExists(
+                address.getAddress_userid(), 
+                address.getBuildingId(), 
+                address.getRoomNumber()
+        );
+        
+        if (existingAddress != null) {
+            return R.error("该地址已存在，请勿重复添加");
+        }
+        
+        // 直接新增地址
+        addressService.add(address);
+        return R.success("地址保存成功");
     }
 
     /**

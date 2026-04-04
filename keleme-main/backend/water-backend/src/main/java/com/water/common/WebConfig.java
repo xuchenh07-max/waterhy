@@ -27,39 +27,24 @@ public class WebConfig implements WebMvcConfigurer {
         configurer.addPathPrefix("/api",clazz -> clazz.isAnnotationPresent(RestController.class));
     }
 
-    //加自定义拦截器JwtInterceptor
+    //加自定义拦截器 JwtInterceptor
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-//        registry.addInterceptor(jwtInterceptor).addPathPatterns("/api/**")
-//                .excludePathPatterns("/api/files/**")
-//                .excludePathPatterns("/api/captcha")
-//                .excludePathPatterns("/api/type/upload")
-//                .excludePathPatterns("/api/user/login")
-//                .excludePathPatterns("/api/employee/login")
-//                .excludePathPatterns("/api/good/**")
-//                .excludePathPatterns("/api/address/**")
-//                .excludePathPatterns("/api/school")
-//                .excludePathPatterns("/api/files/**")//26.03.27
-//                .excludePathPatterns("/files/**")//26.03.27
-//                .excludePathPatterns("/api/order/**")
-//
-//
-//                .excludePathPatterns("/api/user")
-//
-//
-//                .excludePathPatterns("/api/order/**")
-//
-//
-//                .excludePathPatterns("/api/orderDetail/**")
-//
-//
-//                .excludePathPatterns("/api/order/**")
-//                .excludePathPatterns("/api/orderDetail/**")
-//
-//                .excludePathPatterns("/api/station")
-//                .excludePathPatterns("/api/station/suitable")
-//                .excludePathPatterns("/api/user/register");
-
+        registry.addInterceptor(jwtInterceptor).addPathPatterns("/api/**")
+                .excludePathPatterns("/api/files/**")
+                .excludePathPatterns("/api/captcha")
+                .excludePathPatterns("/api/type/upload")
+                .excludePathPatterns("/api/user/login")
+                .excludePathPatterns("/api/employee/login")
+                .excludePathPatterns("/api/good/**")
+                .excludePathPatterns("/api/address/**")
+                .excludePathPatterns("/api/school")  // 学校列表接口免认证
+                .excludePathPatterns("/api/school/**")  // 新增：支持根据站点查询学校
+                .excludePathPatterns("/api/building/**")  // 楼宇查询接口免认证
+                .excludePathPatterns("/api/userProfile/**")  // 用户资料接口免认证
+                .excludePathPatterns("/api/station")
+                .excludePathPatterns("/api/station/suitable")
+                .excludePathPatterns("/api/user/register");
     }
 
 }

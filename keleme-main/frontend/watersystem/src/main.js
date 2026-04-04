@@ -13,6 +13,14 @@ import '@/assets/global.css'
 Vue.config.productionTip = false
 Vue.use(ElementUI,{size:'small'});//使用element-ui
 
+Object.defineProperty(Vue.prototype, 'loginUser', {
+  get() {
+    return store.state.loginUser;
+  },
+  enumerable: true,
+  configurable: true
+});
+
 new Vue({
   router,
   store,

@@ -21,7 +21,13 @@
     "pages/setting/setting",
     "pages/gooddetail/gooddetail",
     "pages/lottery/lottery",
-    "pages/public/public",
+    "pages/boss/adminindex/adminindex",
+    "pages/boss/buildingdetail/buildingdetail",
+    "pages/boss/stafflist/stafflist",
+    "pages/boss/usersearch/usersearch",
+    "pages/boss/myadmin/myadmin",
+    "pages/boss/goodconfig/goodconfig",
+    "pages/boss/schoolselect/schoolselect",
     "pages/resetpassword/resetpassword"
   ],
   "window": {
@@ -31,33 +37,39 @@
     "navigationBarTextStyle": "white"
   },
   "tabBar": {
+    "custom": true,
+    "color": "#7A7E83",
+    "selectedColor": "#1296db",
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "首页",
-        "iconPath": "/images/index.png",
-        "selectedIconPath": "/images/index-sel.png"
+        "text": "首页"
       },
       {
         "pagePath": "pages/ticket/ticket",
-        "text": "水票",
-        "iconPath": "/images/ticket.png",
-        "selectedIconPath": "/images/ticket-sel.png"
+        "text": "配送"
       },
       {
         "pagePath": "pages/order/order",
-        "text": "订单",
-        "iconPath": "/images/order.png",
-        "selectedIconPath": "/images/order-sel.png"
+        "text": "订单"
       },
       {
         "pagePath": "pages/my/my",
-        "text": "我的",
-        "iconPath": "/images/my.png",
-        "selectedIconPath": "/images/my-sel.png"
+        "text": "我的"
+      },
+      {
+        "pagePath": "pages/boss/adminindex/adminindex",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/boss/stafflist/stafflist",
+        "text": "订单"
+      },
+      {
+        "pagePath": "pages/boss/myadmin/myadmin",
+        "text": "我的"
       }
-    ],
-    "selectedColor": "#1296db"
+    ]
   },
   "usingComponents": {
     "van-button": "@vant/weapp/button/index",

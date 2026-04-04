@@ -75,16 +75,16 @@ public class StationsServiceImpl implements StationsService {
         // 密码使用前端传来的字段
         boss.setPassword(stations.getBossPassword() != null ? stations.getBossPassword() : "123456");
         // 负责人姓名
-        boss.setStudent_id(stations.getManager());
+        boss.setStudentNum(stations.getManager());
         // 性别使用前端传递的字段
         boss.setGender(stations.getBossGender());
         // 固定角色为老板
         boss.setRole("ROLE_BOSS");
-        // 关联所属水站ID
-        boss.setStation_id(stationId);
-        // 初始化积分和学校ID
+        // 关联所属水站 ID
+        boss.setStationId(stationId);
+        // 初始化积分和学校 ID
         boss.setJifen(0);
-        boss.setSchool_id(0);
+        boss.setSchoolId(0);
 
         userMapper.insertSelective(boss);
     }

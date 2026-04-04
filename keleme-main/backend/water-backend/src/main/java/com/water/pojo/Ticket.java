@@ -42,7 +42,7 @@ public class Ticket {
 
     //商品表和水站表、分类表的关联字段(用Transient标识为处理逻辑的字段)
     @Transient
-    private String student_Id;
+    private String student_Num;
 
     //商品表和水站表、分类表的关联字段(用Transient标识为处理逻辑的字段)
     @Transient

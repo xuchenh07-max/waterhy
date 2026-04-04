@@ -54,7 +54,7 @@ public class Orders {
     private String remark;
 
     @Transient
-    private String student_Id;
+    private String student_Num;
 
     @Transient
     private String addressName;

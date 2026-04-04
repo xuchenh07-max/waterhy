@@ -90,7 +90,7 @@ Page({
     // 2. 分角色精准校验与提示
     if (currentRole === 'ROLE_CONSUMER') {
       if (index === null) {
-        return wx.showToast({ title: '请选择学校', icon: 'none' });
+        return wx.showToast({ title: '请选择我学校', icon: 'none' });
       }
       if (!account || !password) {
         return wx.showToast({ title: '学号或密码不能为空', icon: 'none' });
@@ -110,8 +110,8 @@ Page({
     };
 
     if (currentRole === 'ROLE_CONSUMER') {
-      loginParams.student_id = account;
-      loginParams.school_id = schoolList[index].id;
+      loginParams.studentNum = account;
+      loginParams.schoolId = schoolList[index].id;
     } else {
       loginParams.phone = account;
       // 负责人登录不带 school_id
@@ -145,7 +145,7 @@ post("/user/login?key=" + key, loginParams).then((res) => {
       }
     } else {
       // ROLE_BOSS 直接进入管理后台，不强制判断首次登录
-      wx.reLaunch({ url: '/pages/boss/index' });
+      wx.reLaunch({ url: '/pages/boss/adminindex/adminindex' });//该页面还没写
     }
     // --- 核心跳转逻辑结束 ---
 

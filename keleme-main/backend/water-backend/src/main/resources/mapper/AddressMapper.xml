@@ -3,11 +3,11 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.water.mapper.AddressMapper">
     <select id="findBySearch" resultType="com.water.pojo.Address">
-        SELECT address.*,user.student_id as name FROM address LEFT JOIN user ON
-            address.address_userid = user.userid
+        SELECT address.*, `user`.student_num as name FROM address LEFT JOIN `user` ON
+            address.address_userid = `user`.user_id
         <where>
             <if test="params != null and params.name != null and params.name != ''">
-                and address.student_id like concat('%',#{params.name},'%')
+                and address.student_num like concat('%',#{params.name},'%')
             </if>
             <if test="params != null and params.phone != null and params.phone != ''">
                 and address.phone like concat('%',#{params.phone},'%')
@@ -16,7 +16,12 @@
     </select>
 
     <select id="getAddressById" resultType="com.water.pojo.Address">
-        select DISTINCT address.* from user LEFT JOIN address on
-            user.userid = address.address_userid where address.address_userid = #{id}
+        SELECT address.*,
+               building.building_name as buildingName,
+               `user`.student_num as name
+        FROM address
+        LEFT JOIN building ON address.building_id = building.id
+        LEFT JOIN `user` ON address.address_userid = `user`.user_id
+        WHERE address.address_userid = #{id}
     </select>
 </mapper>

@@ -2,8 +2,8 @@
 <view class="top">
   <view wx:if="{{haveUserInfo}}" class="top">
     <image src="{{userinfo.avatar}}" bind:tap="previewImage" mode="aspectFill" class="avatar" />    <view class="info">
-      <text class="name">{{userinfo.student_id}}</text>
-      <text class="student_id">{{userinfo.gender}}</text>
+      <text class="name">{{userinfo.studentNum}}</text>
+      <text class="gender">{{userinfo.gender}}</text>
     </view>
     <view bindtap="goSetting">
       <van-icon name="setting-o" />设置
@@ -53,7 +53,7 @@
   <van-cell title="返佣记录" size="large" icon="balance-list-o" is-link link-type="navigateTo" url="/pages/feedback/feedback" />
   <van-cell title="使用帮助" size="large" icon="question-o" is-link link-type="navigateTo" url="/pages/notice/notice" />
   <van-cell title="联系客服" size="large" icon="service-o" is-link bind:click="contact" />
-  <button open-type="contact" class="contact"></button>
+  <!-- <button open-type="contact" class="contact"></button> -->
   <van-cell title="清除个人信息" size="large" icon="delete-o" is-link bind:click="clearInfo" />
 </view>
 

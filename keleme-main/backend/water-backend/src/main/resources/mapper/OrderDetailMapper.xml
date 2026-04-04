@@ -5,10 +5,10 @@
     <select id="selectById" resultType="com.water.pojo.OrderDetails">
         SELECT DISTINCT orders.*,
                         order_detail.*,
-                        `user`.student_id,
-                        address.student_id as orderStudent_Id,
+                        `user`.student_num,
+                        address.student_num as orderStudent_Num,
                         `user`.phone as phone,
-                        address.detailaddress as addressName,
+                        address.room_number as addressName,
                         good.*
         from order_detail,`user`,address,orders,good
         <where>

@@ -53,6 +53,15 @@ public interface AddressService {
     List<Address> getAddressById(Integer id);
 
     Address getAddressByAddrid(Long id);
+
+    /**
+     * 检查用户地址是否已存在（根据 building_id 和 room_number 判断）
+     * @param userId 用户ID
+     * @param buildingId 楼宇ID
+     * @param roomNumber 房间号
+     * @return
+     */
+    Address checkAddressExists(Long userId, Integer buildingId, String roomNumber);
 }
 
 

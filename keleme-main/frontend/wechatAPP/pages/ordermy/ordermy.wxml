@@ -1,20 +1,52 @@
-<view class="topNav">
-  订单详情
+<!-- 顶部 -->
+<view class="topNav {{isActive ? 'topNav-active' : ''}}" catchtap="handleTap">
+  <view wx:if="{{!haveAddress}}" style="width: 100%;">
+    <van-cell icon="location-o" title="收货地址" size="large" is-link value="请选择收货地址" custom-class="addressCell" bind:click="chooseAddress" />
+  </view>
+  <view wx:else class="addressInfo" bindtap="chooseAddress">
+    <view class="title">
+      <van-icon name="location-o" />
+      <view>{{selectedAddress.buildingName}} {{selectedAddress.roomNumber}}</view>
+    </view>
+    <view class="userinfo">
+      <text>{{selectedAddress.name}}</text>
+      <text>{{selectedAddress.buildingName}}</text>
+    </view>
+    <van-icon custom-class="chooseAddress" name="arrow" />
+  </view>
 </view>
-<view class="address">
-  <view class="name">收货人名称：{{address.username}}</view>
-  <view class="phone">收货人手机号：{{address.phone}}</view>
-  <view class="addr">收货地址：{{address.detailaddress}}</view>
+<van-divider customStyle="color: #1989fa; border-color: #1989fa; font-size: 18px;margin-top:0rpx" />
+<!-- 中间商品内容 -->
+<view class="content">
+  <view class="gooditem" wx:for="{{selectedGoods}}" wx:key="index">
+    <view class="left">
+      <image class="cover" src="http://localhost:8080/api/files/{{item.cover}}" mode="aspectFit" />
+    </view>
+    <view class="right">
+      <view class="goodname">{{item.goodname}}</view>
+      <view class="gooddesc">{{item.description}}</view>
+      <view class="price">
+        <text style="font-size:35rpx;font-weight:bold;color:red;">¥{{item.newprice}}</text>
+        <text style="color: #7f7f7f;font-weight: bold;">X {{item.count}}</text>
+      </view>
+    </view>
+  </view>
+  <!-- 用户的订单备注 -->
+  <van-cell-group>
+    <van-field value="{{remark}}" label="订单备注" type="textarea" placeholder="如有需要请杀杀杀输入备注" autosize border clearable title-width="4em" bind:change="remarkChange" />
+  </van-cell-group>
+
+  <view class="tips">
+    <text style="font-size: 28rpx;color: #7f7f7f;margin-right: 20rpx;">共{{selectedGoods.length}}件</text>
+    <text>小计<text style="font-size: 38rpx;font-weight: bold;color: red;">¥{{money}}</text></text>
+  </view>
 </view>
-<view class="title">
-  <view class="date">下单时间：{{orderInfo.createtime}}</view>
-  <view class="statu">{{ orderInfo.statu === 0 ? '已取消' :
-    orderInfo.statu === 1 ? '待付款' :
-    orderInfo.statu === 2 ? '待配送' :
-    orderInfo.statu === 3 ? '配送中' :
-    orderInfo.statu === 4 ? '已完成' :
-    ''}}</view>
+<!-- 底部付款按钮 -->
+<view>
+  <button style="width:300rpx;position: absolute;right: 350rpx;" bindtap="cancel">取消</button>
+  <button class="pay" type="warn" bindtap="pay">付款</button>
 </view>
-<view class="content" wx:for="{{goodArr}}" wx:key="index">
-  <van-card num="{{item.number}}" price="{{item.newPrice}}" desc="{{item.name}}" title="{{item.goodname}}" thumb="/images/qrcode.jpg" />
-</view>
+
+
+<!-- 提示用户是否付款 -->
+<van-dialog id="van-dialog" />

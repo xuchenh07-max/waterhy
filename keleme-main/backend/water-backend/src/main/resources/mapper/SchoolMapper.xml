@@ -17,4 +17,12 @@
         ORDER BY s.id DESC
     </select>
 
+    <!-- 根据站点 ID 查询学校 -->
+    <select id="findSchoolsByStationId" parameterType="Integer" resultType="com.water.pojo.School">
+        SELECT s.id, s.name
+        FROM school s
+        WHERE s.station_id = #{stationId}
+    </select>
+
+
 </mapper>

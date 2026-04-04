@@ -10,7 +10,8 @@ Page({
     selectedAddress: {
       name: "张三",
       phone: "1684523",
-      address: "广西桂林市雁山区桂林理工大学"
+      buildingName: "", // 楼栋名称
+      roomNumber: "" // 房间号
     },
     selectedGoods: [],
     remark: "", //订单备注
@@ -99,6 +100,23 @@ Page({
 
   // 付款
   pay() {
+    // 获取用户信息
+    var userinfo = wx.getStorageSync('userinfo');
+    if (!userinfo || !userinfo.userId) {
+      wx.showToast({
+        title: '用户信息异常，请重新登录',
+        icon: 'none',
+        duration: 1500,
+        complete: () => {
+          wx.removeStorageSync('userinfo');
+          wx.reLaunch({
+            url: '/pages/login/login'
+          });
+        }
+      });
+      return;
+    }
+
     var orders = {
       createtime: "",
       ordernum: "",
@@ -106,10 +124,16 @@ Page({
       remark: this.data.remark,
     }
     var param = {
+      userid: userinfo.userId,  // 添加用户ID字段
       address: this.data.selectedAddress,
       goodList: this.data.selectedGoods,
       orders
     }
+    
+    console.log('下单参数:', param);
+    console.log('用户ID:', userinfo.userId);
+    console.log('地址信息:', this.data.selectedAddress);
+    
     // 将参数保存在全局变量或缓存中
     getApp().globalData.orderParam = param;
     wx.showLoading({

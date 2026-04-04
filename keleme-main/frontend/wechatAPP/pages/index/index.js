@@ -46,6 +46,19 @@ Page({
     }, 1000)
   },
   onShow() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      const tabBar = this.getTabBar();
+      tabBar.updateList(); // 确保身份切换后实时刷新列表
+      
+      // 找到当前页面在动态列表中的索引并设置选中
+      const list = tabBar.data.list;
+      const index = list.findIndex(item => item.pagePath === '/pages/index/index');
+      if (index > -1) {
+        tabBar.setData({
+          selected: index
+        });
+      }
+    }
     this.getAddress()
   },
 
@@ -116,16 +129,17 @@ Page({
   getAddress() {
     var userinfo = wx.getStorageSync('userinfo')
     var params = {
-      id: userinfo.userid,
+      id: userinfo.userId,
     }
     var addressList = []
     get('/address/', params).then((res) => {
       // console.log("获取收货地址成功~！", res);
       if (res.code == 200) {
-        // 假设 userinfo.userid 存储在变量 userinfo 中
+        // 假设 userinfo.userId 存储在变量 userinfo 中
         var userinfo = wx.getStorageSync('userinfo');
+        let userId = userinfo.userId
         var filteredArray = res.data.filter(function (item) {
-          return item.address_userid == userinfo.userid;
+          return item.address_userid == userinfo.userId;
         });
         // 对 filteredArray 进行进一步处理，比如更新页面的数据或执行其他操作
         // console.log("满足条件的地址项数组: ", filteredArray);
@@ -141,15 +155,15 @@ Page({
           addressList: filteredArray,
           addressSel: filteredArray[0]
         })
-        /*   var addArr = res.data  
+          var addArr = res.data  
         for (let i = 0; i < addArr.length; i++) {
            var item = addArr[i];
-           if (userid == addArr[i].address_userid) {
+           if (userId == addArr[i].address_userid) {
              addressList.push(item)
              console.log(item);
            }
          }
-         console.log("addressList---", addressList); */
+         console.log("addressList---", addressList); 
       } else if (res.code == -1) {
         wx.showToast({
           title: res.msg,
